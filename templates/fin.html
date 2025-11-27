@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Fin de partie</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <h2 class="title">Partie terminée</h2>
+
+      <div class="scores-section">
+        <div class="score-row">
+          <div class="score-box rouge">
+            <p class="score-label">{{index .Joueurs "Rouge"}}</p>
+            <p class="score-value">{{.Scores.Rouge}}</p>
+          </div>
+          <div class="score-box jaune">
+            <p class="score-label">{{index .Joueurs "Jaune"}}</p>
+            <p class="score-value">{{.Scores.Jaune}}</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+    </div>
+  </main>
+</body>
+</html>
