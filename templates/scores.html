@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Scores</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Scores</h1>
+
+    <section class="scores">
+      <p><strong>Rouge :</strong> {{.Scores.Rouge}}</p>
+      <p><strong>Jaune :</strong> {{.Scores.Jaune}}</p>
+    </section>
+
+    <nav class="actions">
+      <a href="/"><button>Retour à l'accueil</button></a>
+      <a href="/jeu"><button>Jouer</button></a>
+    </nav>
+  </main>
+</body>
+</html>

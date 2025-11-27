@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <title>Jeu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <main class="container">
+    <div class="card">
+      <h2 class="title">Tour : <span class="highlight">{{.Pseudo}}</span></h2>
+
+      <div class="scores-section">
+        <div class="score-row">
+          <div class="score-box rouge">
+            <p class="score-label">{{index .Players "Rouge"}}</p>
+            <p class="score-value">{{.Scores.Rouge}}</p>
+          </div>
+          <div class="score-box jaune">
+            <p class="score-label">{{index .Players "Jaune"}}</p>
+            <p class="score-value">{{.Scores.Jaune}}</p>
+          </div>
+        </div>
+      </div>
+
+      {{if .Message}}
+      <div class="alert {{if .Winner}}alert-win{{end}}">{{.Message}}</div>
+      {{end}}
+
+      <div id="grille">
+        {{range $i, $ligne := .Grid}}
+        {{range $j, $case := $ligne}}
+        <div class="case">
+          <div class="jeton {{$case}}"></div>
+        </div>
+        {{end}}
+        {{end}}
+      </div>
+
+      <div class="button-row">
+        {{range $col := seq 7}}
+        <form method="POST" style="display:inline;">
+          <input type="hidden" name="colonne" value="{{$col}}">
+          <button type="submit" class="btn-col">↓ {{$col}}</button>
+        </form>
+        {{end}}
+      </div>
+
+      {{if .Winner}}
+      <div class="button-group" style="margin-top:20px;">
+        <a href="/nouvelle-partie" class="btn btn-primary">Nouvelle partie</a>
+        <a href="/accueil" class="btn btn-outline">Accueil</a>
+      </div>
+      {{end}}
+    </div>
+  </main>
+</body>
+
+</html>

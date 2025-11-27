@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <title>Initialisation</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <main class="container">
+    <div class="card">
+      <h2 class="title">Préparation de la partie</h2>
+
+      <form method="POST" class="form-pseudo">
+        <div class="input-group">
+          <label for="pseudo_rouge">Pseudo Joueur Rouge</label>
+          <input id="pseudo_rouge" type="text" name="pseudo_rouge" placeholder="Entrez un pseudo"
+            value="{{index .Players " Rouge"}}" maxlength="20">
+        </div>
+
+        <div class="input-group">
+          <label for="pseudo_jaune">Pseudo Joueur Jaune</label>
+          <input id="pseudo_jaune" type="text" name="pseudo_jaune" placeholder="Entrez un pseudo"
+            value="{{index .Players " Jaune"}}" maxlength="20">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Commencer la partie</button>
+      </form>
+
+      <a href="/" class="btn btn-outline" style="margin-top: 12px;">Retour</a>
+    </div>
+  </main>
+</body>
+
+</html>
